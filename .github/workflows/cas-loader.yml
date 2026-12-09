@@ -1,9 +1,6 @@
 name: Bundle cas-loader
 run-name: ${{ inputs.tag || github.event.workflow_run.head_branch || 'latest release' }}
 on:
-  schedule:
-    # after the hourly mirror in crates.yml has created the release
-    - cron: "42 * * * *"
   # fork schedules can stop for days; follow the tag's crate dist directly
   workflow_run:
     workflows: [Create crate dist]
